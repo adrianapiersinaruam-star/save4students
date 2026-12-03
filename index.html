@@ -1,0 +1,650 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Save4Students — Scurtături în campus și reduceri pe bune</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Montserrat:wght@700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --verde: #00A859;
+      --verde-inchis: #008747;
+      --albastru: #0F2C4A;
+      --galben: #F9B233;
+      --alb: #FFFFFF;
+      --gri-deschis: #F4F7F9;
+      --text: #1E293B;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      color: var(--text);
+      background-color: var(--alb);
+      line-height: 1.6;
+      scroll-behavior: smooth;
+    }
+
+    h1, h2, h3, .logo-text {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 800;
+    }
+
+    /* NAVIGARE */
+    header {
+      background-color: var(--alb);
+      border-bottom: 2px solid var(--gri-deschis);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .nav-container {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+    }
+
+    .logo-text {
+      font-size: 1.4rem;
+      letter-spacing: -0.5px;
+    }
+
+    .logo-text .s1 { color: var(--verde); }
+    .logo-text .s4 { color: var(--galben); }
+    .logo-text .s2 { color: var(--albastru); }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 24px;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: var(--albastru);
+      font-weight: 600;
+      font-size: 0.95rem;
+      transition: color 0.2s;
+    }
+
+    nav a:hover {
+      color: var(--verde);
+    }
+
+    /* HERO SECTION */
+    .hero {
+      background: linear-gradient(135deg, var(--albastru) 0%, #163e66 100%);
+      color: var(--alb);
+      padding: 70px 20px;
+      text-align: center;
+    }
+
+    .hero-inner {
+      max-width: 780px;
+      margin: 0 auto;
+    }
+
+    .badge {
+      display: inline-block;
+      background-color: rgba(249, 178, 51, 0.2);
+      color: var(--galben);
+      border: 1px solid var(--galben);
+      padding: 6px 14px;
+      border-radius: 50px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 18px;
+    }
+
+    .hero h1 {
+      font-size: 2.5rem;
+      line-height: 1.2;
+      margin-bottom: 16px;
+    }
+
+    .hero h1 span {
+      color: var(--galben);
+    }
+
+    .hero p {
+      font-size: 1.1rem;
+      color: #E2E8F0;
+      margin-bottom: 30px;
+    }
+
+    .cta-group {
+      display: flex;
+      justify-content: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      padding: 14px 26px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-family: 'Montserrat', sans-serif;
+      text-decoration: none;
+      font-size: 0.95rem;
+      transition: transform 0.2s, background-color 0.2s;
+      cursor: pointer;
+      border: none;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+    }
+
+    .btn-primary {
+      background-color: var(--verde);
+      color: var(--alb);
+    }
+
+    .btn-primary:hover {
+      background-color: var(--verde-inchis);
+    }
+
+    .btn-secondary {
+      background-color: var(--galben);
+      color: var(--albastru);
+    }
+
+    /* SECTIUNI GENERALE */
+    section {
+      padding: 64px 20px;
+    }
+
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .section-header {
+      text-align: center;
+      margin-bottom: 42px;
+    }
+
+    .section-header h2 {
+      color: var(--albastru);
+      font-size: 2rem;
+      margin-bottom: 8px;
+    }
+
+    .section-header p {
+      color: #64748B;
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    /* REDUCERI SI PARTENERI */
+    .bg-light {
+      background-color: var(--gri-deschis);
+    }
+
+    .deals-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+      gap: 24px;
+    }
+
+    .deal-card {
+      background: var(--alb);
+      border-radius: 16px;
+      padding: 24px;
+      box-shadow: 0 6px 20px rgba(15, 44, 74, 0.06);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      border: 1px solid #E2E8F0;
+    }
+
+    .deal-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+      gap: 8px;
+    }
+
+    .deal-tag {
+      display: inline-block;
+      background-color: var(--galben);
+      color: var(--albastru);
+      font-weight: 800;
+      font-family: 'Montserrat', sans-serif;
+      padding: 4px 12px;
+      border-radius: 6px;
+      font-size: 0.82rem;
+    }
+
+    .deal-category {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--verde);
+      background-color: #ECFDF5;
+      padding: 4px 10px;
+      border-radius: 6px;
+    }
+
+    .deal-card h3 {
+      color: var(--albastru);
+      font-size: 1.2rem;
+      margin-bottom: 4px;
+    }
+
+    .deal-location {
+      font-size: 0.82rem;
+      color: #64748B;
+      font-weight: 500;
+      margin-bottom: 10px;
+    }
+
+    .deal-card p {
+      font-size: 0.94rem;
+      color: #475569;
+      margin-bottom: 18px;
+    }
+
+    .voucher-box {
+      background-color: #ECFDF5;
+      border: 2px dashed var(--verde);
+      padding: 10px 14px;
+      border-radius: 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-weight: 700;
+      color: var(--albastru);
+      font-size: 0.9rem;
+    }
+
+    .copy-btn {
+      background-color: var(--verde);
+      color: var(--alb);
+      border: none;
+      padding: 6px 12px;
+      border-radius: 6px;
+      font-weight: 600;
+      cursor: pointer;
+      font-size: 0.85rem;
+    }
+
+    /* GHIDURI RAPIDE */
+    .guides-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 24px;
+    }
+
+    .guide-card {
+      border: 2px solid var(--gri-deschis);
+      border-radius: 16px;
+      padding: 24px;
+      transition: border-color 0.2s;
+    }
+
+    .guide-card:hover {
+      border-color: var(--verde);
+    }
+
+    .guide-step {
+      color: var(--verde);
+      font-weight: 700;
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+
+    .guide-card h3 {
+      color: var(--albastru);
+      margin-bottom: 10px;
+    }
+
+    /* DESPRE NOI - POVESTEA NOASTRA */
+    .story-box {
+      background: var(--alb);
+      border-radius: 20px;
+      padding: 36px;
+      box-shadow: 0 10px 30px rgba(15, 44, 74, 0.06);
+      margin-bottom: 36px;
+      border-left: 6px solid var(--verde);
+    }
+
+    .story-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 28px;
+      margin-top: 20px;
+    }
+
+    .story-item h4 {
+      font-family: 'Montserrat', sans-serif;
+      color: var(--albastru);
+      font-size: 1.05rem;
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .story-item p {
+      color: #475569;
+      font-size: 0.95rem;
+    }
+
+    .usp-highlight {
+      margin-top: 24px;
+      padding: 18px 22px;
+      background-color: #FEF9EC;
+      border: 1px solid var(--galben);
+      border-radius: 12px;
+      color: var(--albastru);
+      font-weight: 500;
+    }
+
+    /* CELE 3 VALORI (BRANDBOOK) */
+    .values-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 24px;
+    }
+
+    .value-card {
+      background: var(--alb);
+      padding: 28px;
+      border-radius: 16px;
+      border-top: 5px solid var(--verde);
+      box-shadow: 0 4px 14px rgba(15, 44, 74, 0.04);
+    }
+
+    .value-card:nth-child(2) { border-top-color: var(--galben); }
+    .value-card:nth-child(3) { border-top-color: var(--albastru); }
+
+    .value-card h3 {
+      color: var(--albastru);
+      margin-bottom: 10px;
+      font-size: 1.25rem;
+    }
+
+    /* FOOTER */
+    footer {
+      background-color: var(--albastru);
+      color: var(--alb);
+      text-align: center;
+      padding: 40px 20px;
+    }
+
+    footer p {
+      color: #CBD5E1;
+      font-size: 0.9rem;
+      margin-top: 8px;
+    }
+
+    @media (max-width: 600px) {
+      .hero h1 { font-size: 1.9rem; }
+      nav ul { gap: 14px; font-size: 0.85rem; }
+      .story-box { padding: 24px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HEADER & LOGO -->
+  <header>
+    <div class="nav-container">
+      <a href="#" class="brand">
+        <svg width="38" height="38" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M8 22C16 20 26 23 32 28C38 23 48 20 56 22V50C48 48 38 51 32 56C26 51 16 48 8 50V22Z" fill="#0F2C4A"/>
+          <path d="M12 25C18 23.5 26 26 32 30.5C38 26 46 23.5 52 25V46C46 44.5 38 47 32 51.5C26 47 18 44.5 12 46V25Z" fill="#00A859"/>
+          <path d="M32 30.5C38 26 46 23.5 52 25V46C46 44.5 38 47 32 51.5V30.5Z" fill="#FFFFFF"/>
+          <path d="M28 16L44 8L39 23L52 21L32 30.5L28 16Z" fill="#00A859"/>
+          <circle cx="21" cy="14" r="3" fill="#F9B233"/>
+          <circle cx="49" cy="12" r="2.5" fill="#F9B233"/>
+        </svg>
+        <span class="logo-text"><span class="s1">Save</span><span class="s4">4</span><span class="s2">Students</span></span>
+      </a>
+      <nav>
+        <ul>
+          <li><a href="#reduceri">Reduceri</a></li>
+          <li><a href="#ghiduri">Ghiduri</a></li>
+          <li><a href="#despre">Despre noi</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-inner">
+      <div class="badge">🎓 De la studenți, pentru studenți</div>
+      <h1>Ieși în oraș, <span>nu din buget!</span></h1>
+      <p>Scurtături clare pentru viața de facultate și reduceri exclusive la locuri de mâncare, cafenele și librării de lângă campus.</p>
+      <div class="cta-group">
+        <a href="#reduceri" class="btn btn-primary">Vezi Reducerile Active</a>
+        <a href="#ghiduri" class="btn btn-secondary">Ghiduri Rapide</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- REDUCERI EXCLUSIVE (6 LOCURI: 3 MANCARE LANGA POLITEHNICA + 3 ALTE SERVICII) -->
+  <section id="reduceri" class="bg-light">
+    <div class="container">
+      <div class="section-header">
+        <h2>Reduceri & Vouchere în Campus</h2>
+        <p>Arată codul la casă sau în locație și economisește instant din bugetul lunar.</p>
+      </div>
+      <div class="deals-grid">
+        <!-- 1. MANCARE LANGA POLI -->
+        <div class="deal-card">
+          <div>
+            <div class="deal-meta">
+              <span class="deal-tag">-20% MENIU</span>
+              <span class="deal-category">🍔 Mâncare</span>
+            </div>
+            <h3>La Plăcinte – Grozăvești</h3>
+            <div class="deal-location">📍 Șos. Orhideelor (5 min de Politehnică)</div>
+            <p>Reducere la meniul zilei sau la orice comandă de plăcinte și ciorbă caldă pe baza carnetului de student.</p>
+          </div>
+          <div class="voucher-box">
+            <span>COD: POLI20PRANZ</span>
+            <button class="copy-btn" onclick="copiazaCod('POLI20PRANZ', this)">Copiază</button>
+          </div>
+        </div>
+
+        <!-- 2. MANCARE LANGA POLI -->
+        <div class="deal-card">
+          <div>
+            <div class="deal-meta">
+              <span class="deal-tag">1+1 GRATIS</span>
+              <span class="deal-category">🍕 Mâncare</span>
+            </div>
+            <h3>Jerry's Pizza – Regie</h3>
+            <div class="deal-location">📍 Splaiul Independenței / Regie (lângă cămine)</div>
+            <p>Comandă o pizza medie și o primești pe a doua gratuit pentru seriile de învățat în cămin sau cu colegii.</p>
+          </div>
+          <div class="voucher-box">
+            <span>COD: REGIE1PLUS1</span>
+            <button class="copy-btn" onclick="copiazaCod('REGIE1PLUS1', this)">Copiază</button>
+          </div>
+        </div>
+
+        <!-- 3. MANCARE LANGA POLI -->
+        <div class="deal-card">
+          <div>
+            <div class="deal-meta">
+              <span class="deal-tag">MENIU 21 RON</span>
+              <span class="deal-category">🌯 Mâncare</span>
+            </div>
+            <h3>Dristor Kebap – Apaca / Iuliu Maniu</h3>
+            <div class="deal-location">📍 Bd. Iuliu Maniu (vizavi de intrarea Politehnica)</div>
+            <p>Meniu student complet (shaorma medie la lipie + cartofi + răcoritoare) la preț fix între pauzele de curs.</p>
+          </div>
+          <div class="voucher-box">
+            <span>COD: APACA21STUD</span>
+            <button class="copy-btn" onclick="copiazaCod('APACA21STUD', this)">Copiază</button>
+          </div>
+        </div>
+
+        <!-- 4. CAFEA -->
+        <div class="deal-card">
+          <div>
+            <div class="deal-meta">
+              <span class="deal-tag">-25% CAFEA</span>
+              <span class="deal-category">☕ Cafenea</span>
+            </div>
+            <h3>5 to go – Stația Politehnica</h3>
+            <div class="deal-location">📍 Ieșirea Metrou Politehnica</div>
+            <p>Orice băutură pe bază de espresso și gustare dulce la preț redus înainte de cursurile de la 08:00.</p>
+          </div>
+          <div class="voucher-box">
+            <span>COD: SAVE25CAFE</span>
+            <button class="copy-btn" onclick="copiazaCod('SAVE25CAFE', this)">Copiază</button>
+          </div>
+        </div>
+
+        <!-- 5. PRINTARE / COPY CENTER -->
+        <div class="deal-card">
+          <div>
+            <div class="deal-meta">
+              <span class="deal-tag">-30% PRINT</span>
+              <span class="deal-category">🖨️ Copy Center</span>
+            </div>
+            <h3>Print & Copy Campus</h3>
+            <div class="deal-location">📍 Complex Leu / Iuliu Maniu</div>
+            <p>Reducere la printare cursuri, proiecte de laborator, planșe și legătorie spiralată în sesiune.</p>
+          </div>
+          <div class="voucher-box">
+            <span>COD: PRINT30POLI</span>
+            <button class="copy-btn" onclick="copiazaCod('PRINT30POLI', this)">Copiază</button>
+          </div>
+        </div>
+
+        <!-- 6. LIBRARIE & BIROTICA -->
+        <div class="deal-card">
+          <div>
+            <div class="deal-meta">
+              <span class="deal-tag">-15% REDUCERE</span>
+              <span class="deal-category">📚 Librărie</span>
+            </div>
+            <h3>Cărturești – AFI Cotroceni</h3>
+            <div class="deal-location">📍 Bd. Vasile Milea (5 min de campus)</div>
+            <p>Reducere la cărți de specialitate, agende, caiete studențești și articole de papetărie.</p>
+          </div>
+          <div class="voucher-box">
+            <span>COD: STUD15CARTI</span>
+            <button class="copy-btn" onclick="copiazaCod('STUD15CARTI', this)">Copiază</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- GHIDURI RAPIDE -->
+  <section id="ghiduri">
+    <div class="container">
+      <div class="section-header">
+        <h2>Scurtături pentru Viața de Facultate</h2>
+        <p>Tot ce trebuie să știi, explicat pe limba ta, fără limbaj birocratic complicat.</p>
+      </div>
+      <div class="guides-grid">
+        <div class="guide-card">
+          <div class="guide-step">Ghid 01 • Transport</div>
+          <h3>Abonament STB & Metrorex cu 90% reducere</h3>
+          <p>Pașii exacți și actele necesare ca să îți activezi reducerea de student direct din aplicație în 5 minute.</p>
+        </div>
+        <div class="guide-card">
+          <div class="guide-step">Ghid 02 • Cămin & Acte</div>
+          <h3>Checklist-ul de început de an</h3>
+          <p>Ce dosare chiar contează la secretariat, cum îți vizezi legitimația și unde găsești sălile de lectură.</p>
+        </div>
+        <div class="guide-card">
+          <div class="guide-step">Ghid 03 • Buget</div>
+          <h3>Cum gestionezi 1.500 RON/lună fără stres</h3>
+          <p>Reguli simple de bugetare, aplicații gratuite pentru studenți și locuri cu intrare liberă în oraș.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DESPRE NOI & POVESTEA PROIECTULUI -->
+  <section id="despre" class="bg-light">
+    <div class="container">
+      <div class="section-header">
+        <h2>Despre noi & Povestea Save4Students</h2>
+        <p>Cum a pornit ideea noastră și ce problemă rezolvăm în viața de zi cu zi a studenților.</p>
+      </div>
+
+      <div class="story-box">
+        <div class="story-grid">
+          <div class="story-item">
+            <h4>🎯 De la ce problemă am plecat?</h4>
+            <p>La început de an universitar, studenții sunt copleșiți de lipsa de îndrumare practică legată de facultate, transport sau cămin și, în același timp, au un buget lunar foarte limitat, simțind constant nevoia de reduceri adaptate buzunarului lor.</p>
+          </div>
+          <div class="story-item">
+            <h4>💡 Cum a luat naștere soluția?</h4>
+            <p>Am creat <strong>Save4Students</strong> ca un spațiu unic unde găsești rapid „scurtături” clare pentru viața de student, dar și o secțiune dedicată de promoții, coduri și vouchere obținute prin parteneriate directe cu cafenele, librării și business-uri locale din jurul campusului.</p>
+          </div>
+        </div>
+        <div class="usp-highlight">
+          <strong>Ce ne face diferiți (USP):</strong> Suntem un hub creat <em>„de la studenți, pentru studenți”</em> care nu doar că îți simplifică viața în campus pe un ton relaxat, fără limbaj greu de înțeles, dar îți și salvează bani prin reduceri exclusive direct aplicabile bugetului tău.
+        </div>
+      </div>
+
+      <!-- Cele 3 valori din Brand Sheet -->
+      <div class="values-grid">
+        <div class="value-card">
+          <h3>⚡ Util</h3>
+          <p>Ghiduri practice și scurtături concrete pentru viața de facultate de care ai nevoie zilnic.</p>
+        </div>
+        <div class="value-card">
+          <h3>💸 Accesibil</h3>
+          <p>Ne pliem pe bugetul redus al studenților prin parteneriate și reduceri reale în jurul campusului.</p>
+        </div>
+        <div class="value-card">
+          <h3>🤝 Prietenos</h3>
+          <p>O comunitate creată de studenți pentru studenți, unde vorbim deschis, fără limbaj rigid.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="container">
+      <h3>Save4Students</h3>
+      <p>Urmărește-ne pe Instagram: <strong>@save4students</strong> • Proiect realizat de Team Synergy</p>
+    </div>
+  </footer>
+
+  <script>
+    function copiazaCod(cod, buton) {
+      navigator.clipboard.writeText(cod);
+      const textInitial = buton.innerText;
+      buton.innerText = "Copiat! ✓";
+      buton.style.backgroundColor = "#0F2C4A";
+      setTimeout(() => {
+        buton.innerText = textInitial;
+        buton.style.backgroundColor = "#00A859";
+      }, 2000);
+    }
+  </script>
+</body>
+</html>
